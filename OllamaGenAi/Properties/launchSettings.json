@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "OllamaGenAi": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
