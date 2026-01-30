@@ -1,4 +1,6 @@
 
+using GenAI.Model;
+
 namespace GenAI
 {
     public class Program
@@ -14,6 +16,7 @@ namespace GenAI
             builder.Services.AddOpenApi();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddSingleton<IClient, Client>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
