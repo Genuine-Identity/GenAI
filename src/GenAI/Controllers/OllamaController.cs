@@ -1,7 +1,5 @@
 ﻿using GenAI.Model;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.Text.Json;
 
 namespace GenAI.Controllers
 {
@@ -9,57 +7,23 @@ namespace GenAI.Controllers
     [ApiController]
     public class OllamaController : ControllerBase
     {
-        //private readonly HttpClient _httpClient;
-        private readonly IClient _client;
+        private readonly ITicketSummarizer _ticketSummarizer;
 
-        //public OllamaController(IHttpClientFactory httpClientFactory)
-        //{
-        //    _httpClient = httpClientFactory.CreateClient();
-        //}
-        public OllamaController(IClient client)
+        public OllamaController(ITicketSummarizer ticketSummarizer)
         {
-            _client = client;
+            _ticketSummarizer = ticketSummarizer;
         }
 
         [HttpPost("ask")]
-        public async Task<IActionResult> AskModel([FromBody] PromptRequest request)
+        public async Task<IActionResult> AskModel([FromBody] string request)
         {
-            if (string.IsNullOrWhiteSpace(request.Prompt))
+            if (string.IsNullOrWhiteSpace(request))
+            {
                 return BadRequest("Prompt is required.");
+            }
 
-            var response = await _client.Send(request);
-
+            var response = await _ticketSummarizer.GenerateLongSummaryAsync(request);
             return Ok(response);
         }
-
-        //[HttpPost("askMe")]
-        //public async Task<IActionResult> AskMeModel([FromBody] PromptRequest request)
-        //{
-        //    if (string.IsNullOrWhiteSpace(request.Prompt))
-        //        return BadRequest("Prompt is required.");
-
-        //    var ollamaRequest = new
-        //    {
-        //        model = "llama3.2", // Update this to your downloaded model
-        //        prompt = request.Prompt,
-        //        stream = false
-        //    };
-
-        //    var response = await _httpClient.PostAsJsonAsync("http://localhost:11434/api/generate", ollamaRequest);
-
-        //    if (!response.IsSuccessStatusCode)
-        //    {
-        //        var error = await response.Content.ReadAsStringAsync();
-        //        return StatusCode((int)response.StatusCode, $"Ollama Error: {error}");
-        //    }
-
-        //    var json = await response.Content.ReadAsStringAsync();
-
-        //    // Extract the "response" field
-        //    using var doc = JsonDocument.Parse(json);
-        //    string modelResponse = doc.RootElement.GetProperty("response").GetString();
-
-        //    return Ok(modelResponse);
-        //}
     }
 }

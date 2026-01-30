@@ -17,6 +17,7 @@ namespace GenAI
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddSingleton<IClient, Client>();
+            builder.Services.AddTransient<ITicketSummarizer, TicketSummarizer>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
